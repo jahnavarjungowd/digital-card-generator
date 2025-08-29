@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Visiting Card Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; text-align: center; }
+        form { background: white; padding: 20px; border-radius: 10px; display: inline-block; margin-top: 20px; }
+        input, select { width: 90%; padding: 8px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { background: #007BFF; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #preview { margin-top: 20px; padding: 15px; border-radius: 10px; display: inline-block; }
+        .theme-blue { border: 2px solid #007BFF; color: #007BFF; }
+        .theme-green { border: 2px solid #28a745; color: #28a745; }
+        .theme-red { border: 2px solid #dc3545; color: #dc3545; }
+    </style>
+    <script>
+        function updatePreview() {
+            let name = document.getElementById("name").value;
+            let title = document.getElementById("title").value;
+            let company = document.getElementById("company").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let website = document.getElementById("website").value;
+            let theme = document.getElementById("theme").value;
+
+            document.getElementById("preview").className = "theme-" + theme;
+            document.getElementById("preview").innerHTML = `
+                <h2>${name}</h2>
+                <h4>${title} | ${company}</h4>
+                <p>Email: ${email}</p>
+                <p>Phone: ${phone}</p>
+                <p>Website: ${website}</p>
+            `;
+        }
+    </script>
+</head>
+<body>
+    <h2>Digital Visiting Card Generator</h2>
+    <form method="POST" oninput="updatePreview()">
+        <input id="name" type="text" name="name" placeholder="Your Name" required>
+        <input id="title" type="text" name="title" placeholder="Job Title" required>
+        <input id="company" type="text" name="company" placeholder="Company Name" required>
+        <input id="email" type="email" name="email" placeholder="Email" required>
+        <input id="phone" type="text" name="phone" placeholder="Phone Number" required>
+        <input id="website" type="text" name="website" placeholder="Website/LinkedIn" required>
+
+        <select id="theme" name="theme" onchange="updatePreview()">
+            <option value="blue">Blue Theme</option>
+            <option value="green">Green Theme</option>
+            <option value="red">Red Theme</option>
+        </select>
+
+        <br><br>
+        <button type="submit">Download Card (PDF)</button>
+    </form>
+
+    <div id="preview" class="theme-blue">
+        <h2>Preview Here</h2>
+        <p>Fill the form to see live preview</p>
+    </div>
+</body>
+</html>
